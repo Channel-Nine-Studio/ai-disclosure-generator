@@ -30,11 +30,11 @@ So far we've tested the finished note in WordPress. If you try it somewhere else
 1. Download this project with the green **Code** button, then **Download ZIP**.
 2. Open `index.html` in your browser.
 
-That one file is the whole tool. To put it on your own site, upload `index.html` and `share.png` to the same folder. The settings are near the top of the script in `index.html`.
+That one file is the whole tool. To put it on your own site, upload `index.html`, `share.png` and the `fonts` folder to the same place. The settings are near the top of the script in `index.html`.
 
 ## Privacy
 
-What you type stays in your browser and disappears when you close the page, unless you ask it to remember names on your device. The page loads its fonts from Google Fonts.
+What you type stays in your browser and disappears when you close the page, unless you ask it to remember names on your device. The fonts are part of this project, so the page doesn't contact Google or anyone else to load them.
 
 ## What's next
 
@@ -65,4 +65,4 @@ What you type stays in your browser and disappears when you close the page, unle
 
 ## License
 
-The code is free to use, change and share under the [MIT license](LICENSE), including for paid work. The Channel Nine Studio name and logo aren't part of that license.
+The code is free to use, change and share under the [MIT license](LICENSE), including for paid work. The Channel Nine Studio name and logo aren't part of that license. The fonts in the `fonts` folder (Inter, Source Serif 4 and Newsreader) come with their own free license, the SIL Open Font License.
