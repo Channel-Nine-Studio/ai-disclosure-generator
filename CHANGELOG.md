@@ -1,5 +1,14 @@
 # What changed
 
+## Version 1.1 (December 27, 2026)
+
+- The sentence is now the main note, and the list is the second option
+- The page says there are two versions and helps you choose
+- When one person wrote and checked the work, the sentence says their name once
+- The “About these notes” link shows in both versions
+- Email and plain text sentences include your sources and where to report a mistake
+- Corrected the number of readers in the study we link to, from 40 to 34
+
 ## Version 1.0.1 (December 27, 2026)
 
 - The “About these notes” link has an information icon and an underline, so it looks like a link
