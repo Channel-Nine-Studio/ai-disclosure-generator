@@ -1,5 +1,13 @@
 # What changed
 
+## Version 1.2 (December 27, 2026)
+
+- You can now make a note for work you did without AI
+- You can say whether you mean no generative AI or no AI of any kind
+- There's a credit for images made without generative AI
+- Links near the top of the page take you to each section
+- The page shows three examples, with five more behind a button
+
 ## Version 1.1 (December 27, 2026)
 
 - The sentence is now the main note, and the list is the second option
