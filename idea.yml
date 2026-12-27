@@ -1,0 +1,16 @@
+name: I have an idea
+description: Something you wish it did
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would that help you with?
+      placeholder: "For example: we publish in two languages"

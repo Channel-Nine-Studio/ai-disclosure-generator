@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!--
+  AI disclosure generator by Channel Nine Studio (channelninestudio.com)
+  One file, no build step, nothing sent anywhere. Settings are at the top of the script.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI disclosure generator</title>
+<meta name="description" content="A free AI disclosure generator for articles, newsletters and images. Answer three questions and copy a short note that tells people how AI was used.">
+<meta property="og:title" content="AI disclosure generator">
+<meta property="og:description" content="Show people how AI was used in your work. It's free, and there's no account.">
+<!-- When this goes live, change this to the full address of the image. -->
+<meta property="og:image" content="share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00F35A;--ink:#232323;--paper:#F6F3EC;--mist:#E4E1D8;--slate:#696965;--graph:#3A3A3A;--uv:#6B3BFF;--pink:#FF5CA8;--sun:#FFD93B;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--uv);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--green)}
+.wrap{max-width:1424px;margin:0 auto;padding:0 32px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-weight:400}
+h1{font-size:clamp(46px,8.2vw,108px);line-height:1;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+h1 i,h2 i{color:var(--green);font-style:normal}
+.lead{font-size:20px;color:var(--graph);margin-top:14px;max-width:60ch;text-wrap:pretty}
+section.band{padding:96px 0}.white{background:#fff}.dark{background:var(--ink);color:#fff}.dark .lead{color:var(--mist)}
+header{padding:24px 0;display:flex;align-items:center;gap:12px;font-weight:500;font-size:17px;letter-spacing:-.01em}
+header a{display:flex;align-items:center;gap:12px;text-decoration:none}header i{color:var(--green);font-style:normal}
+.hero{padding:40px 0 40px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.tags span{background:var(--mist);border-radius:99px;padding:6px 13px;font-size:14px;font-weight:500}.tags span:first-child{background:var(--green)}
+.herorow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8%;margin-top:32px}
+.herorow p{font-size:clamp(20px,2vw,28px);line-height:1.32;letter-spacing:-.015em;text-wrap:balance}
+.how{list-style:none;padding:0}.how li{display:flex;gap:16px;align-items:center;border-top:1px solid var(--mist);padding:13px 0;font-size:clamp(17px,1.6vw,22px);line-height:1.3}.how li:last-child{border-bottom:1px solid var(--mist)}
+.how b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:500;font-size:15px}
+/* tool */
+.tool{background:var(--uv);border-radius:32px;padding:32px;display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:32px;align-items:start}
+.tool :focus-visible{outline-color:var(--ink)}.tool .on-uv :focus-visible{outline-color:var(--green)}
+.card{background:#fff;border-radius:20px;padding:32px}
+.seg{display:inline-flex;background:var(--paper);border-radius:99px;padding:5px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:99px;padding:10px 17px;font-weight:500;font-size:15px;min-height:44px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--slate);font-size:15px;margin-top:20px}
+.link{background:none;border:0;padding:8px 0;font-weight:500;text-decoration:underline;text-underline-offset:3px;font-size:16px;min-height:44px;color:inherit;text-align:left}
+fieldset{border:0;margin:26px 0 0;padding:0;min-width:0}legend{font-size:26px;letter-spacing:-.02em;line-height:1.15;padding:0;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid #cfccc3;background:#fff;border-radius:99px;padding:10px 16px;font-weight:500;font-size:15px;line-height:1.3;min-height:44px}
+.pill:hover{border-color:var(--ink)}.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.f{display:block;font-size:15px;color:var(--slate);margin:14px 0 0}
+.f input,.f textarea,.f select{display:block;width:100%;margin-top:6px;background:var(--paper);border:1px solid #cfccc3;border-radius:12px;padding:12px 15px;font-size:17px;color:var(--ink);min-height:50px}
+.f textarea{resize:vertical}
+.ck{display:flex;gap:11px;align-items:center;font-size:16px;min-height:44px;margin-top:8px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.warn{font-size:15px;color:var(--graph);margin-top:12px}
+details.more{border-top:1px solid var(--mist);margin-top:26px}details.more summary{padding:18px 0 4px;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}
+.plusm::after{content:"+";font-size:24px;line-height:1}details[open]>.plusm::after,details[open]>summary .plusm::after{content:"–"}
+.right{display:grid;gap:22px;min-width:0;position:sticky;top:16px}.ex .link{white-space:nowrap;color:var(--ink)}
+.prev{background:var(--paper);border-radius:20px;padding:36px 38px 24px;min-width:0}
+.prev h3{font-size:clamp(26px,2.9vw,40px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.by{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;margin:18px 0 0}.by small{display:block;font-weight:400;font-size:14px;color:var(--slate)}.by img{width:44px;height:44px;border-radius:50%}
+.prev .c9-ai-note{font-size:17px;line-height:1.5}.plain{white-space:pre-line;font-size:17px;margin-top:20px}.plain.full::first-line{font-weight:600}
+.prev svg{width:100%;border-radius:12px;display:block}
+.boxcard{background:#fff;border-radius:20px;padding:28px}.boxcard h3{font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+.box{border:1px solid var(--ink);border-radius:14px;overflow:hidden;margin:18px 0 12px}
+.boxtop{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);padding:10px 10px 10px 16px;font-weight:500;font-size:15px}
+.copy{border:0;border-radius:99px;background:var(--green);font-weight:500;font-size:16px;padding:11px 22px;min-height:44px;min-width:112px;white-space:nowrap;flex:none;transition:background .2s,color .2s,transform .15s}
+.copy:active{transform:scale(.96)}.copy.done{background:var(--ink);color:#fff}
+pre{margin:0;padding:14px 16px;max-height:132px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--slate)}pre.words{font:400 16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);max-height:190px}
+.help{font-size:16px;color:var(--graph)}.help.bad{background:var(--sun);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:4px}
+.next{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s}.next>div{overflow:hidden;min-height:0;visibility:hidden}.next.on{grid-template-rows:1fr;opacity:1}.next.on>div{visibility:visible}
+.next section{background:var(--green);border-radius:14px;padding:16px 18px 8px;font-size:16px;margin-top:6px}.next strong{display:block;font-weight:500;font-size:19px;margin-bottom:4px}.row{display:flex;flex-wrap:wrap;gap:0 24px}
+.strip{border-radius:28px;padding:28px 28px 28px 36px;display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:20px}.strip h3{font-size:28px;letter-spacing:-.02em;line-height:1.15}.strip p{margin-top:5px}.strip .btns{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+.gh{background:var(--ink);color:#fff}.gh p{color:var(--mist)}.gh :focus-visible{outline-color:var(--green)}
+.btn{display:inline-flex;gap:9px;align-items:center;border:1px solid transparent;border-radius:99px;padding:13px 22px;font-weight:500;font-size:17px;line-height:1.3;min-height:48px;text-decoration:none}
+.g{background:var(--green);color:var(--ink)}.o{background:none;border-color:#fff;color:#fff}.k{background:var(--ink);color:#fff}
+/* why */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}.two>div{border-radius:28px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:34px}.two .a{background:var(--paper)}.two .a strong{font-weight:400;font-size:clamp(36px,4.4vw,58px);letter-spacing:-.035em;line-height:1.05}.two .b{background:var(--green)}.two p{font-size:19px}
+.cr{font-size:20px;line-height:1.45}.cr h4{font-weight:500;font-size:23px;margin:0 0 12px;letter-spacing:-.01em}.cr dl{display:grid;grid-template-columns:auto 1fr;gap:7px 26px}.cr dd{font-weight:500}
+/* places */
+.places{background:var(--pink);border-radius:32px;padding:32px 32px 32px 40px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:40px;margin-top:44px}
+.places :focus-visible{outline-color:var(--ink)}
+.places ul{list-style:none;padding:0}.places li+li{border-top:1px solid var(--ink)}
+.places li button{width:100%;border:0;background:none;text-align:left;padding:14px 0;font-size:21px;letter-spacing:-.02em;line-height:1.2;display:block}.places li small{display:block;font-size:16px;letter-spacing:0;margin-top:3px;line-height:1.35}
+.places [aria-current]{font-size:28px!important;padding-bottom:8px!important}.places [aria-current] small{font-weight:500}.places li p{font-size:17px;line-height:1.42;padding-bottom:18px}
+#why2{display:none}
+.win{background:#fff;border-radius:20px;overflow:hidden;height:660px;display:flex;flex-direction:column}
+.wbar{background:var(--mist);padding:12px 18px;display:flex;gap:8px;align-items:center;font-size:14px;color:#5b5b57;flex:none}.wbar i{width:10px;height:10px;border-radius:50%;background:#a6a49e}.wbar span{margin-left:6px}
+.pg{flex:1;overflow:hidden;font-size:17px;line-height:1.5}
+.n{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:15px 0;font:400 16px/1.42 Inter,system-ui,sans-serif;margin:20px 0}.n h5{font-size:17px;font-weight:600;margin:0 0 8px}.n dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px}.n dt{color:var(--slate)}.n dd{font-weight:500}.n u{font-weight:500;text-underline-offset:3px}
+.pa{background:var(--paper);height:100%;padding:34px 28px}.pa h4,.inb h4{text-wrap:balance}.pa h4{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.04em;font-weight:400;margin:0 0 14px}
+.shot{background:var(--ink);color:#fff;border-radius:18px;padding:30px 36px;display:grid;grid-template-columns:2fr 3fr;gap:28px;align-items:center;margin-top:22px}.shot p{font-size:24px;line-height:1.16;letter-spacing:-.02em}.shot ul{display:grid;gap:7px}.shot li{background:var(--graph);border:0!important;border-radius:8px;padding:9px 14px;font-size:14.5px}
+.news{font-family:"Source Serif 4",Georgia,serif;font-size:19px}.news .mh{border-bottom:1px solid var(--ink);padding:16px 32px;font-weight:600;font-size:23px;display:flex;justify-content:space-between;align-items:center}.news .mh span{font:400 14px Inter,sans-serif}.news .in{max-width:620px;margin:28px auto;padding:0 20px}.news h4{text-wrap:balance;font-size:37px;line-height:1.1;margin:0 0 12px;letter-spacing:-.015em;font-weight:600}.news small{font:400 14px Inter,sans-serif;color:var(--slate);display:block;margin-bottom:12px}
+.rep{display:grid;grid-template-columns:215px 1fr;gap:44px;padding:36px 40px}.rep aside>p{font-size:14px;color:var(--slate);margin-bottom:14px}.rep .n{border-bottom:0;font-size:14px}.rep .n dl{display:block}.rep .n dd{margin-bottom:7px}.rep h4{font-size:41px;font-weight:400;letter-spacing:-.035em;line-height:1.08;margin:0 0 14px}
+.bars{display:flex;align-items:flex-end;gap:16px;margin:22px 0}.bars div{flex:1;font-size:14px;line-height:1.3}.bars b{font-weight:400;font-size:23px;display:block}.bars i{height:calc(var(--h)*1px);display:block;border-radius:8px;margin:6px 0 8px}
+.ess{background:var(--paper);height:100%;font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.42;padding:30px 20px}.ess>div{max-width:610px;margin:0 auto}.ess p+p{margin-top:16px}.ess .k0{color:var(--slate);font-size:16px}.ess .n{border-bottom:0;font-family:inherit;font-size:17.5px}
+.inb{display:grid;grid-template-columns:225px 1fr;height:100%}.inb nav{background:var(--paper);font-size:14px;line-height:1.35}.inb nav b{display:block;font-weight:500;font-size:21px;padding:16px 18px 12px}.inb nav p{padding:12px 18px;border-top:1px solid var(--mist)}.inb nav p:first-of-type{background:#fff}.inb nav small{display:block;color:var(--slate);font-size:13px}
+.inb .sj{padding:16px 30px 12px;border-bottom:1px solid var(--mist);font-size:21px;font-weight:500;letter-spacing:-.015em}.inb .sj small{display:block;font-size:13px;font-weight:400;color:var(--slate);letter-spacing:0;margin-top:3px}.inb .em{max-width:540px;margin:18px auto;padding:0 18px;font-size:15px}.inb .gm{background:var(--green);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:21px}.inb .gm small{font-size:13px}.inb h4{font-size:25px;letter-spacing:-.025em;font-weight:400;line-height:1.14;margin:15px 0 8px}.inb .rd{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-weight:500;font-size:14px;margin:12px 0}.inb .al{border-top:1px solid var(--mist);padding-top:10px}.inb .n{font-size:14px;margin:13px 0;padding:12px 0}.inb .n h5{font-size:15px;margin-bottom:5px}.inb .n dl{gap:3px 14px}
+.cp{font-size:16px;color:var(--graph);margin:12px 0 24px}
+/* walkthrough */
+.dark .pill{background:none;color:#fff;border-color:#8a8a86}.dark .pill:hover{border-color:#fff}.dark .pill[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.walk{background:var(--graph);border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px;margin-top:24px}
+.steps{list-style:none;padding:0;display:grid;gap:6px}
+.step{width:100%;text-align:left;border:0;background:none;border-radius:14px;padding:15px 16px;display:flex;gap:14px;align-items:center;font-size:18px;line-height:1.35;color:#fff;transition:background .2s}.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);font-weight:500;font-size:15px}.step:hover{background:rgba(255,255,255,.08)}.step[aria-current]{background:#fff;color:var(--ink)}.step[aria-current] b{background:var(--green);color:var(--ink)}
+.left{display:flex;flex-direction:column;justify-content:space-between;gap:20px}.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.playb{border:1px solid #fff;border-radius:99px;background:none;color:#fff;font-weight:500;padding:11px 20px;min-height:48px;font-size:17px;min-width:96px}
+.tip{color:var(--mist);font-size:16px;margin-top:20px;max-width:78ch}
+/* the drawn screen */
+.stage{position:relative;background:#fff;color:var(--ink);border-radius:18px;height:450px;overflow:hidden;user-select:none}
+.bar{height:58px;border-bottom:1px solid var(--mist);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:15px;color:var(--slate)}
+.bar>span:last-child{display:flex;gap:8px;align-items:center}
+.sb{border-radius:6px;padding:8px 14px;font-weight:500;color:var(--ink);transition:background .15s,box-shadow .15s}
+.sb.pri{background:var(--ink);color:#fff}
+.plus{width:30px;height:30px;border-radius:6px;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:20px;margin-right:12px;vertical-align:middle}
+.doc{padding:32px 9%}
+.doc h4{font-weight:400;font-size:30px;line-height:1.12;letter-spacing:-.025em;margin:0 0 14px}
+.doc p{font-size:16px;line-height:1.5;color:var(--graph)}
+.slot{margin:14px 0;min-height:26px;position:relative;transition:min-height .25s}
+.typed{font-size:18px;display:inline-flex;align-items:center;min-height:26px}
+.caret{width:2px;height:22px;background:var(--uv);animation:bl 1s steps(1) infinite;margin-left:1px}
+@keyframes bl{50%{opacity:0}}
+.menu{position:absolute;left:0;top:34px;background:#fff;border:1px solid var(--mist);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;width:240px;z-index:3;opacity:0;transform:translateY(-6px);transition:.2s;pointer-events:none}
+.menu.on{opacity:1;transform:none}
+.menu div{padding:10px 12px;border-radius:6px;font-weight:500;font-size:16px;color:var(--slate);transition:background .15s}
+.menu div.t{color:var(--ink)}.menu div.hot{background:var(--green)}
+.block{border:1.5px solid var(--uv);border-radius:10px;padding:14px 16px;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.block small{display:block;font-size:14px;color:var(--slate);font-weight:500}
+.block .in{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;border-radius:6px;padding:8px 14px;font-weight:500;font-size:15px;transition:.15s}
+.codebox{background:var(--ink);border-radius:6px;margin-top:10px;padding:12px 14px;min-height:92px;color:#fff;font:400 12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:pre}
+.codebox.flash{animation:fl .7s}
+@keyframes fl{0%{background:var(--uv)}}
+.keys{position:absolute;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-weight:500;font-size:16px;opacity:0;transform:translateY(8px);transition:.2s;z-index:5}
+.keys.on{opacity:1;transform:none}
+.nt{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:14px 0;animation:pop .35s;font-size:15px;line-height:1.5}
+.nt strong{font-weight:600;font-size:16px;display:block;margin-bottom:6px}
+.nt div{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.nt div span:first-child{color:var(--slate)}.nt div span:last-child{font-weight:500}
+.nt.plain{border:0;padding:0;font-size:16px;white-space:pre-line}
+.nt.plain strong{font-weight:400;margin:0;display:inline;background:transparent;transition:.2s}
+.nt.plain strong.sel{background:#d8ccff}.nt.plain strong.bold{font-weight:600}
+.chip{position:absolute;background:var(--green);border-radius:8px;padding:10px 16px;font-weight:500;font-size:16px;z-index:4;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:left .8s cubic-bezier(.4,0,.2,1),top .8s cubic-bezier(.4,0,.2,1)}
+.art{height:200px;border-radius:12px;background:var(--uv);display:block;width:100%}
+.cap{font-size:16px;color:var(--slate);padding:9px 10px;border:1.5px solid transparent;border-radius:8px;margin-top:8px;min-height:44px}
+.cap.on{border-color:var(--uv);color:var(--ink)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--green);border-radius:99px;padding:9px 18px;font-weight:500;font-size:15px;opacity:0;transition:.25s;z-index:5;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:9;transition:transform .7s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.cur::after{content:"";position:absolute;left:-14px;top:-14px;width:36px;height:36px;border-radius:50%;background:var(--uv);opacity:0;transform:scale(.3)}
+.cur.hit::after{animation:hit .4s}
+@keyframes hit{0%{opacity:.5;transform:scale(.3)}100%{opacity:0;transform:scale(1.2)}}
+.press{box-shadow:0 0 0 3px var(--green)}
+.paused .caret{animation:none}
+
+/* next + faq */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:44px 0 40px}.cols>div{border-top:1px solid var(--mist);padding-top:22px}.cols h3{font-size:28px;letter-spacing:-.02em;line-height:1.15;display:flex;gap:12px;align-items:center;margin-bottom:12px}.cols h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--sun);flex:none}.cols div+div h3::before{background:var(--uv)}.cols ul{list-style:none;padding:0;display:grid;gap:10px;color:var(--graph);font-size:19px;line-height:1.45}
+.fb{background:var(--sun)}.upd{font-size:15px;color:var(--slate);margin-top:22px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:80px}.faq details{border-top:1px solid var(--mist)}.faq details:last-child{border-bottom:1px solid var(--mist)}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.02em;line-height:1.25;padding:22px 0}.faq details p{padding:0 48px 24px 0;font-size:19px;color:var(--graph);text-wrap:pretty}
+footer{padding:0 0 48px;font-size:15px;color:var(--slate)}
+@media(max-width:1000px){.tool{grid-template-columns:1fr}.right{position:static}.places,.walk{grid-template-columns:1fr}.strip{flex-direction:column;align-items:flex-start}.places{padding:28px}.faq{grid-template-columns:1fr;gap:28px}.stage{order:-1}}
+@media(max-width:760px){
+body{font-size:17px}.wrap{padding:0 14px}section.band{padding:56px 0}.pad{padding-left:6px;padding-right:6px}
+.hero{padding:16px 0 28px}.herorow{grid-template-columns:1fr;gap:26px;margin-top:22px}.tags{margin-bottom:22px}
+.tool{padding:12px;gap:14px;border-radius:26px}.card,.boxcard{padding:22px 18px}.prev{padding:24px 20px 16px}legend{font-size:22px}.two{grid-template-columns:1fr;gap:16px;margin-top:28px}.two>div{padding:28px 22px}.cr{font-size:17px}.cr dl{display:block}.cr dd{margin-bottom:8px}
+.strip{padding:26px 20px}.strip .btns{width:100%}
+.places{padding:20px 14px 14px;gap:16px;border-radius:26px;margin-top:28px}.places ul{display:flex;flex-wrap:wrap;gap:8px}.places li{border:0!important}.places li p,.places li small{display:none}.places li button,.places [aria-current]{font-size:15px!important;letter-spacing:0;font-weight:500;border:1px solid var(--ink);border-radius:99px;padding:11px 15px!important;min-height:44px}.places [aria-current]{background:var(--ink);color:#fff}#why2{display:block;font-size:17px}#why2 b{display:block;font-weight:500}
+.win{height:600px;border-radius:18px}.pa{padding:22px 18px}.shot{grid-template-columns:1fr;padding:22px 18px}.news .mh{padding:14px 18px;font-size:19px}.news h4{font-size:28px}.news{font-size:17px}.rep{display:flex;flex-direction:column;padding:22px 18px;gap:0}.rep aside>p{display:none}.rep main{order:-1}.rep h4{font-size:30px}.bars{gap:8px}.bars i{height:calc(var(--h)*.55px)}.bars span{display:block;min-height:2.6em}.ess{font-size:18.5px}.inb{grid-template-columns:1fr}.inb nav{display:none}.inb .sj{padding:14px 18px;font-size:18px}.n dl{grid-template-columns:fit-content(36%) 1fr}.seg button{padding:10px 13px}#mode button span{display:none}#mode button::first-letter{text-transform:uppercase}#why2{margin-top:14px}.faq.pad{padding-left:20px;padding-right:20px}
+.walk{padding:14px;gap:18px;border-radius:24px}.stage{height:430px}.doc{padding:22px 18px}.doc h4{font-size:23px}.bar{padding:0 12px}.hide{display:none}.step{font-size:16.5px;padding:12px}.nt div{grid-template-columns:106px 1fr}.keys{right:12px;bottom:12px}.art{height:150px}
+.cols{grid-template-columns:1fr;gap:26px;margin:28px 0}.faq details p{padding-right:0;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><a href="https://channelninestudio.com"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22.4925 29.1098C20.1054 29.1098 17.8194 28.6667 15.716 27.8595C11.2492 26.1662 7.60202 22.8269 5.49861 18.5955C4.22863 16.0633 3.51824 13.2127 3.51824 10.1939C3.51824 6.43521 4.61955 2.93571 6.51658 0H0V30.7953C0 38.089 5.9312 44 13.2455 44L13.2753 43.9624L15.714 40.9891L25.6953 28.8348C24.6555 29.0168 23.5839 29.1098 22.4905 29.1098H22.4925Z" fill="#232323"/><circle cx="25.916" cy="10.172" r="10.19" fill="#00F35A"/><path d="M29.406 41.5767L27.5328 43.8556H43.7012V24.1701L29.406 41.5767Z" fill="#232323"/></svg><span>Channel Nine Studio<i>.</i></span></a></header></div>
+<main>
+<div class="wrap"><div class="hero pad">
+ <div class="tags"><span>Free</span><span>No account</span><span>Stays in your browser</span></div>
+ <h1>AI disclosure generator<i>.</i></h1>
+ <div class="herorow"><p>Makes a short note that tells people how AI was used in your article, newsletter or image.</p>
+ <ol class="how"><li><b aria-hidden="true">1</b>Answer three questions about the work</li><li><b aria-hidden="true">2</b>Copy the note it writes for you</li><li><b aria-hidden="true">3</b>Paste it in where you publish</li></ol></div>
+</div>
+<div class="tool" id="tool">
+ <form class="card" id="form" autocomplete="off">
+  <div class="seg" id="mode" role="group" aria-label="What are you publishing?"><button type="button" data-m="article"><span>An </span>article</button><button type="button" data-m="newsletter"><span>A </span>newsletter</button><button type="button" data-m="image"><span>An </span>image</button></div>
+  <div class="ex"><span id="exl"></span><button type="button" class="link" id="fresh">Start your own</button></div>
+  <div id="wf">
+   <fieldset><legend>Who did the work?</legend><div class="pills" id="role"></div>
+    <label class="f">Name or team<input id="name" list="names"></label>
+    <label class="f" id="didw" hidden>What did they do?<input id="did" placeholder="For example: led the research"></label></fieldset>
+   <fieldset><legend>What did AI do?</legend><div class="pills" id="ai"></div><div id="aid"></div></fieldset>
+   <fieldset><legend>Who checked it?</legend><div class="pills" id="chk"></div>
+    <label class="f" id="whow">Name<input id="who" list="names"></label><p class="warn" id="nob" hidden>The note will say so. It’s worth having someone look before you publish.</p></fieldset>
+   <label class="ck"><input type="checkbox" id="rem">Remember these names on this device</label>
+   <details class="more"><summary class="plusm">Sources, corrections and colors</summary>
+    <label class="f" id="nounw">What do you call it?<select id="noun"><option>article</option><option>story</option><option>report</option><option>essay</option><option>post</option><option>guide</option></select></label>
+    <label class="f">What it’s based on, one per line<textarea id="src" rows="2"></textarea></label>
+    <label class="f">Where can people report a mistake?<input id="fix" placeholder="An email or web address"></label>
+    <label class="ck"><input type="checkbox" id="bgon">Put a background color behind it</label><label class="f" id="bgw" hidden>Background color<input type="color" id="bg" value="#f3f1ea"></label>
+    <label class="ck"><input type="checkbox" id="about">Add an “About these notes” link to Channel Nine Studio</label></details>
+  </div>
+  <div id="if" hidden>
+   <fieldset><legend>What kind of image is it?</legend><div class="pills" id="kind"></div></fieldset>
+   <fieldset><legend>Who made it?</legend><label class="f">Name or team<input id="iname" list="names"></label></fieldset>
+   <fieldset id="ichw"><legend>What did AI change?</legend><label class="f">In a few words<input id="ich" placeholder="For example: removed a sign in the background"></label></fieldset>
+  </div>
+  <datalist id="names"></datalist>
+ </form>
+ <div class="right">
+  <div class="on-uv" id="lenw"><div class="seg" id="len" role="group" aria-label="How long should the note be?"><button type="button" data-l="full">Full note</button><button type="button" data-l="one">One sentence</button></div></div>
+  <div class="prev" id="prev" aria-label="Preview"></div>
+  <div class="boxcard" id="get">
+   <h3 id="q1">Where are you putting it?</h3><div class="pills" id="p1" role="group" aria-labelledby="q1"></div>
+   <div class="box"><div class="boxtop"><span id="lab"></span><button class="copy" id="copy" type="button">Copy</button></div><pre id="out" tabindex="0" aria-label="What you copy"></pre></div>
+   <p class="help" id="help" role="status"></p><button type="button" class="link" id="wordsb"></button>
+   <div class="next" id="next" role="status"><div><section><strong id="nh"></strong><span id="nb"></span><div class="row"><button class="link" id="show" type="button">Show me each step</button><a class="link" data-stuck>It didn’t work</a></div></section></div></div>
+   <p class="warn" id="cnt" hidden>We count how often people press Copy and where the note is going. We never see what you type.</p>
+  </div>
+ </div>
+</div>
+<div class="strip gh"><div><h3>Help us make it better</h3><p>It’s open source, so you can use the code, report a problem or suggest what we should add.</p><p id="ghm" role="status" hidden>Our GitHub page isn’t up yet. Until then, write to info@channelninestudio.com.</p></div><div class="btns"><a class="btn g" data-gh="">Star it on GitHub <span aria-hidden="true">↗</span></a><a class="btn o" data-gh="/issues">Suggest a change <span aria-hidden="true">↗</span></a></div></div>
+<div style="height:96px"></div></div>
+<section class="band white"><div class="wrap"><div class="pad"><h2>Why not just say “AI-generated”?</h2></div>
+ <div class="two"><div class="a"><strong>AI-generated</strong><p>Two words, and people are left to guess who did the work and whether anybody checked it.</p></div>
+ <div class="b"><div class="cr"><h4>How this article was made</h4><dl><dt>Written from</dt><dd>Adriana Lacy’s dictated answers</dd><dt>How AI was used</dt><dd>Turned the answers into a draft</dd><dt>Checked by</dt><dd>Adriana Lacy, the author</dd></dl></div><p>The same article with credits, so people can see who did what and who stands behind it.</p></div></div></div></section>
+<section class="band"><div class="wrap"><div class="pad"><h2>Where to put it<i>.</i></h2><p class="lead">Every note is different, because the work behind it is. Pick a spot to see an example.</p></div>
+ <div class="places"><div><ul id="pl"></ul><p id="why2"></p></div><div class="win"><div class="wbar"><i></i><i></i><i></i><span id="wt"></span></div><div class="pg" id="pg"></div></div></div></div></section>
+<section class="band dark" id="how"><div class="wrap"><div class="pad"><h2>How to add it to your site<i>.</i></h2>
+ <p class="lead" style="margin-bottom:28px">Tap a step to watch it. It repeats until you’re ready for the next one.</p></div>
+ <div class="pills pad" id="p2" role="group" aria-label="Where you’re adding the note"></div>
+ <div class="walk"><div class="left"><ol class="steps" id="steps"></ol><div><div class="ctl"><button class="btn g" id="nx" type="button">Next step</button><button class="playb" id="pp" type="button">Pause</button></div><a class="link" data-stuck style="display:inline-block;margin-top:10px">It didn’t work</a></div></div><div class="stage" id="stage" aria-hidden="true"></div></div>
+ <p class="tip pad" id="tip"></p></div></section>
+<section class="band white"><div class="wrap"><div class="pad"><h2>What’s next<i>.</i></h2>
+ <div class="cols"><div><h3>Working on</h3><ul><li>Notes in Spanish</li><li>Short versions for social captions and PDFs</li><li>Fixes and ideas from the first people to try it</li></ul></div><div><h3>If enough people want it</h3><ul><li>A WordPress plugin that fills in the author and lets you pick who checked it from your own staff</li><li>A place to add your Pangram result, with a link and the date you checked</li></ul></div></div></div>
+ <div class="strip fb"><div><h3>Tell us what you think</h3><p>We’d like to hear from people who publish and from people who just read things online.</p></div><div class="btns"><a class="btn k" id="m1">I publish things</a><a class="btn k" id="m2">I read things</a></div></div>
+ <p class="upd pad">Last updated December 27, 2026. To hear about new versions, follow the project on GitHub.</p></div></section>
+<section class="band"><div class="wrap faq pad"><h2>Questions about AI disclosure<i>.</i></h2><div id="faq">
+<details open><summary class="plusm">Do I have to say when I used AI?</summary><p>It depends on where you publish, what you made and who you made it for, and some places now have rules about it. This tool helps you explain your work clearly, but it isn’t legal advice, so check the rules that apply to you.</p></details>
+<details><summary class="plusm">Does AI write the note?</summary><p>No. The note is put together from what you tap and type, so it only says what you told it.</p></details>
+<details><summary class="plusm">Where should an AI disclosure go?</summary><p>If AI did a lot of the drafting, put the note near the top, where people see it before they read. If it only helped with research or editing, the end is usually fine.</p></details>
+<details><summary class="plusm">Will a note make people trust my work less?</summary><p>It might, and it depends on how much you say. In <a href="https://arxiv.org/abs/2601.09620" target="_blank" rel="noopener">a 2026 study of 40 readers</a>, trust dropped after a detailed disclosure but not after a one-line one, even though about two-thirds said they’d rather have the detail. That’s why our short version is one sentence that opens to show the rest.</p></details>
+<details><summary class="plusm">What about AI images?</summary><p>Give each image its own credit in the caption, such as “Illustration made with AI by” and the name of the person or team. If the picture could be mistaken for a photo, the credit should also say that it isn’t one.</p></details>
+<details><summary class="plusm">What if I didn’t use AI at all?</summary><p>Choose “Nothing” and the note will say who did the work and that AI wasn’t used.</p></details>
+<details><summary class="plusm">What do you keep?</summary><p>Nothing you type. Your answers stay in your browser and disappear when you close the page, unless you ask it to remember names on your device.</p></details>
+<details><summary class="plusm">Which sites and newsletters does it work with?</summary><p>Anything that lets you paste in HTML. There are steps here for WordPress, Ghost, Squarespace, Webflow, Mailchimp and beehiiv, and the plain text version works everywhere else.</p></details>
+<details><summary class="plusm">Can I change the note after I paste it?</summary><p>Yes. It’s ordinary text on your page, so you can edit it whenever you like. If the work changes, the note should too.</p></details>
+<details><summary class="plusm">Can my organization use it for free?</summary><p>Yes, including for paid work and for clients. The code is open source, so you can also change it to suit you.</p></details>
+<details><summary class="plusm">Who made this?</summary><p>Channel Nine Studio, a design and development studio based in Boston, with an office in London.</p></details>
+</div></div></section>
+</main>
+<div class="wrap"><footer class="pad">Made by Channel Nine Studio in Boston and London.</footer></div>
+<script>
+(function(){
+/* Settings ------------------------------------------------------------
+   github: the address of the GitHub project, without a slash at the end.
+   count:  true sends "someone pressed Copy" to the site's own Google Analytics, with the
+           platform, kind of note and length. Nothing people type is ever included. */
+const SETTINGS={github:'',email:'info@channelninestudio.com',count:false};
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const ROLE=[['reported','Reported it'],['wrote','Wrote it'],['dictated','Dictated it'],['else','Something else']];
+const AI=[['research','Researched','What did it find or sort?','For example: public comments by topic'],['draft','Drafted','What did the draft start from?','For example: our interviews'],['edit','Edited','What did it change?','For example: cut the length and caught typos'],['translate','Translated','From which language, into which?','For example: from Spanish into English'],['visual','Made visuals','What did it make?','For example: the chart'],['none','Nothing']];
+const CHK=[['yes','A person did'],['no','Nobody has']],KIND=[['ill','An illustration or graphic'],['photo','A real photo AI changed'],['fake','An AI image that looks real']];
+const blank=()=>({role:'',name:'',did:'',ai:{},chk:'',who:'',noun:'article',src:'',fix:'',bgon:false,bg:'#f3f1ea',about:false,kind:'',iname:'',ich:'',len:'full',ex:false});
+const EX={article:{...blank(),role:'dictated',name:'Adriana Lacy',ai:{draft:'the answers'},chk:'yes',who:'Adriana Lacy, the author',ex:true},newsletter:{...blank(),role:'wrote',name:'The studio team',ai:{edit:'caught typos and suggested subject lines'},chk:'yes',who:'The studio team',ex:true},image:{...blank(),kind:'ill',iname:'Channel Nine Studio',ex:true}};
+const copyOf=o=>JSON.parse(JSON.stringify(o));
+const D={article:copyOf(EX.article),newsletter:copyOf(EX.newsletter),image:copyOf(EX.image)};
+let mode='article',place={article:'WordPress',newsletter:'Mailchimp',image:'An image caption'},words=false;
+const WHERE={article:['WordPress','Ghost','Squarespace','Webflow','Somewhere else'],newsletter:['Mailchimp','beehiiv','Somewhere else'],image:['An image caption']};
+/* the note */
+const low=s=>s.replace(/^([A-Z])(?=[a-z])/,c=>c.toLowerCase()),cap=s=>s.charAt(0).toUpperCase()+s.slice(1),end=s=>/[.!?]$/.test(s)?s:s+'.',and=a=>a.length<2?a.join(''):a.length==2?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function aiText(a){const t=k=>low((a[k]||'').trim().replace(/[.\s]+$/,'')),o=[];
+ if('research'in a)o.push('found and sorted '+(t('research')||'information'));
+ if('draft'in a)o.push(t('draft')?'turned '+t('draft')+' into a draft':'wrote a draft');
+ if('edit'in a)o.push(t('edit')||'suggested edits');
+ if('translate'in a)o.push('translated it'+(t('translate')?' '+t('translate'):''));
+ if('visual'in a)o.push('made '+(t('visual')||'the visuals'));return and(o)}
+function model(m,s){
+ if(m=='image'){const n=s.iname.trim(),c=low(s.ich.trim().replace(/[.\s]+$/,'')),by=n?' by '+n:'';
+  return{cred:s.kind=='fake'?'Image made with AI'+by+'. This is not a photograph.':s.kind=='photo'?(n?'Photo by '+n+', changed with AI':'Photo changed with AI')+(c?': '+c:'')+'.':'Illustration made with AI'+by+'.'}}
+ const noun=m=='newsletter'?'newsletter':s.noun,n=s.name.trim()||'Your name',none='none'in s.ai,ai=none?'':aiText(s.ai),w=s.who.trim(),r=[],did=low(s.did.trim().replace(/[.\s]+$/,''));
+ r.push(s.role=='reported'?['Reporting',n]:s.role=='dictated'?['Written from',n+(/s$/i.test(n)&&/^the /i.test(n)?'’':'’s')+' dictated answers']:s.role=='else'?['Work by',n+(did?', who '+did:'')]:['Written by',n]);
+ r.push(['How AI was used',none?'AI wasn’t used':ai?cap(ai):'Not answered yet']);
+ if(s.chk=='yes')r.push(['Checked by',w||'Add a name']);else if(s.chk=='no'&&!none)r.push(['Checked by','No one has checked the AI’s work yet']);
+ const src=s.src.split('\n').map(x=>x.trim()).filter(Boolean);if(src.length)r.push(['Based on',src.join('; ')]);
+ const fix=s.fix.trim();if(fix)r.push(['See a mistake?',fix,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fix)?'mailto:'+fix:/^https?:\/\/\S+$/i.test(fix)?fix:'']);
+ const first=s.role=='reported'?n+' reported this '+noun+'.':s.role=='dictated'?n+' dictated the answers for this '+noun+'.':s.role=='else'&&did?n+' '+end(did):n+' wrote this '+noun+'.';
+ const same=w&&w.split(',')[0]==n&&s.chk=='yes';
+ const second=none?'AI wasn’t used.':ai?'AI '+ai+'.':'';
+ const third=s.chk=='yes'&&w?(same?n+' checked it.':w+(w.includes(',')?', checked it.':' checked it.')):s.chk=='no'&&!none?'No one has checked the AI’s work yet.':'';
+ return{title:'How this '+noun+' was made',rows:r,one:[first,second,third].filter(Boolean).join(' ')}}
+const fg=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.36?'#1a1a1a':'#ffffff'};
+const val=r=>r[2]?'<a href="'+esc(r[2])+'" style="color:inherit">'+esc(r[1])+'</a>':esc(r[1]);
+const ABOUT='https://channelninestudio.com';
+function siteHTML(M,s){const col=s.bgon?'background-color:'+s.bg+';color:'+fg(s.bg)+';padding:16px 20px':'padding:16px 0';
+ const dl='<dl style="display:grid;grid-template-columns:fit-content(36%) 1fr;gap:4px 20px;margin:'+(s.len=='one'?'8px 0 0':'0')+'">\n'+M.rows.map(r=>'<dt style="margin:0">'+esc(r[0])+'</dt>\n<dd style="margin:0"><strong>'+val(r)+'</strong></dd>').join('\n')+'\n</dl>',ab=s.about?'\n<p style="margin:10px 0 0"><a href="'+ABOUT+'" style="color:inherit">About these notes</a></p>':'';
+ return '<aside class="c9-ai-note" style="margin:24px 0;'+col+';border-top:1px solid #808080;border-bottom:1px solid #808080">\n'+(s.len=='one'?'<p style="margin:0 0 6px">'+esc(M.one)+'</p>\n<details><summary><strong>'+esc(M.title)+'</strong></summary>\n'+dl+ab+'\n</details>':'<p style="margin:0 0 8px"><strong>'+esc(M.title)+'</strong></p>\n'+dl+ab)+'\n</aside>\n<!-- Made with the AI disclosure generator by Channel Nine Studio -->'}
+function mailHTML(M,s){const c=s.bgon?'background-color:'+s.bg+';color:'+fg(s.bg)+';':'',p=s.bgon?'16px':'0',ab=s.about?'\n<tr><td colspan="2" style="padding:4px '+p+' 14px"><a href="'+ABOUT+'" style="color:inherit">About these notes</a></td></tr>':'';
+ return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="'+c+'border-top:1px solid #808080;border-bottom:1px solid #808080">\n'+(s.len=='one'?'<tr><td style="padding:14px '+p+'">'+esc(M.one)+'</td></tr>':'<tr><td colspan="2" style="padding:14px '+p+' 6px"><strong>'+esc(M.title)+'</strong></td></tr>\n'+M.rows.map((r,i)=>'<tr><td width="130" valign="top" style="padding:0 12px '+(i==M.rows.length-1?14:6)+'px '+p+'">'+esc(r[0])+'</td><td valign="top" style="padding:0 '+p+' 6px 0"><strong>'+val(r)+'</strong></td></tr>').join('\n'))+ab+'\n</table>'}
+const plain=(M,s)=>s.len=='one'?M.one:M.title+'\n'+M.rows.map(r=>r[0]+': '+r[1]).join('\n');
+const PL={
+ WordPress:{k:'html',steps:['Open your post and start a new line','Type /html and choose Custom HTML','Choose Edit HTML and paste','Preview the post, then publish'],open:'slash',type:'/html',item:'Custom HTML',inb:'Edit HTML',end:'Preview',go:'Now go to your WordPress post',how:'Type /html and choose Custom HTML, then choose Edit HTML and paste.',tip:'Some accounts aren’t allowed to add code. If part of the note disappears when you save, ask whoever runs your site to paste it for you.'},
+ Ghost:{k:'html',steps:['Open your post and start a new line','Type /html and choose HTML','Paste the note into the card','Preview the post, then publish'],open:'slash',type:'/html',item:'HTML',end:'Preview',go:'Now go to your Ghost post',how:'Type /html, choose HTML and paste.',tip:'If the post also goes out by email, send yourself a test first.'},
+ Squarespace:{k:'html',steps:['Open your post in the editor','Add a block and choose Code','Paste the note into the block','Save, then check the live post'],open:'plus',btn:'Add block',item:'Code',end:'Save',go:'Now go to your Squarespace post',how:'Add a Code block and paste.',tip:'Leave the block set to HTML.'},
+ Webflow:{k:'html',steps:['Open your post and start a new line','Choose the plus icon, then HTML embed','Paste the note, then Save & Close','Publish and check the live post'],open:'plus',btn:'',item:'HTML embed',after:'Save & Close',end:'Publish',go:'Now go to your Webflow post',how:'Choose the plus icon, then HTML embed, and paste.',tip:'Webflow may need a paid plan before you can add code.'},
+ Mailchimp:{k:'mail',mail:1,steps:['Open your email in the editor','Drag a Code block to the end','Paste the note into the block','Send yourself a test'],open:'drag',item:'Code',end:'Send a test',toast:'Test sent',go:'Now go to your Mailchimp email',how:'Drag in a Code block and paste.',tip:'Always send yourself a test. Emails can look different from one inbox to the next.'},
+ beehiiv:{k:'mail',mail:1,steps:['Open your post and start a new line','Type / and choose HTML Snippet','Paste the note into the snippet','Send yourself a test'],open:'slash',type:'/',item:'HTML Snippet',end:'Send a test',toast:'Test sent',go:'Now go to your beehiiv post',how:'Type /, choose HTML Snippet and paste.',tip:'HTML Snippet is a paid feature on beehiiv. On a free plan, choose “Somewhere else” and use plain text.'},
+ 'An image caption':{k:'cap',steps:['Click the image in your post','Click the caption underneath it','Paste the credit','Preview the post, then publish'],open:'cap',end:'Preview',go:'Now go to your image',how:'Click the caption under it and paste.',tip:'If the picture could be mistaken for a photo, add “This is not a photograph.”'},
+ 'Somewhere else':{k:'words',steps:['Click where you want the note','Paste it in','Make the first line bold','Check how it looks, then publish'],open:'words',end:'Preview',go:'Now go to your page',how:'Click where you want the note, paste it and make the first line bold.',tip:'This works anywhere you can type, including Substack.'}
+};
+
+const nowPlace=()=>place[mode],isWords=()=>words||nowPlace()=='Somewhere else';
+const output=()=>{const s=D[mode],M=model(mode,s);return mode=='image'?M.cred:isWords()?plain(M,s):mode=='newsletter'?mailHTML(M,s):siteHTML(M,s)};
+/* form */
+function pills(id,arr,on,fn){$(id).replaceChildren(...arr.map(a=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=a[1];b.dataset.v=a[0];b.setAttribute('aria-pressed',!!on(a[0]));b.onclick=()=>{fn(a[0]);press(id,on);changed()};return b}))}
+function press(id,on){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!on(b.dataset.v)))}
+const S0=()=>D[mode];
+const FIELDS=['name','did','who','noun','src','fix','bg','iname','ich'];
+function drawForm(){const s=S0(),img=mode=='image';
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));
+ $('wf').hidden=img;$('if').hidden=!img;$('lenw').hidden=img;$('nounw').hidden=mode=='newsletter';
+ $('exl').textContent=s.ex?'These answers are an example':'These answers are yours';$('fresh').textContent=s.ex?'Start your own':'Clear it';
+ pills('role',ROLE,v=>S0().role==v,v=>{S0().role=v;sub()});
+ pills('ai',AI,v=>v in S0().ai,v=>{const a=S0().ai;if(v=='none')S0().ai='none'in a?{}:{none:1};else{delete a.none;if(v in a)delete a[v];else a[v]=''}details()});
+ pills('chk',CHK,v=>S0().chk==v,v=>{S0().chk=v;sub()});
+ pills('kind',KIND,v=>S0().kind==v,v=>{S0().kind=v;sub()});
+ FIELDS.forEach(f=>$(f).value=s[f]);$('bgon').checked=s.bgon;$('about').checked=s.about;details();sub();changed()}
+function sub(){const s=S0();$('didw').hidden=s.role!='else';$('whow').hidden=s.chk=='no';$('nob').hidden=s.chk!='no';$('ichw').hidden=s.kind!='photo';$('bgw').hidden=!s.bgon}
+function details(){const a=S0().ai;$('aid').replaceChildren(...AI.filter(x=>x[2]&&x[0]in a).map(x=>{const l=document.createElement('label');l.className='f';l.textContent=x[2];const i=document.createElement('input');i.value=a[x[0]];i.placeholder=x[3];i.id='d-'+x[0];i.oninput=()=>{S0().ai[x[0]]=i.value;changed()};l.append(i);return l}))}
+FIELDS.forEach(f=>$(f).addEventListener('input',()=>{S0()[f]=$(f).value;changed()}));
+$('bgon').onchange=()=>{S0().bgon=$('bgon').checked;sub();changed()};$('about').onchange=()=>{S0().about=$('about').checked;changed()};
+$('form').onsubmit=e=>e.preventDefault();
+$('fresh').onclick=()=>{D[mode]=blank();drawForm();const f=$(mode=='image'?'iname':'name');f.focus({preventScroll:true})};
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;words=false;drawForm();setWalk(nowPlace())});
+document.querySelectorAll('#len button').forEach(b=>b.onclick=()=>{S0().len=b.dataset.l;changed()});
+/* names, only if asked */
+const store={get(){try{return JSON.parse(localStorage.getItem('c9-names')||'[]')}catch(e){return[]}},set(v){try{v?localStorage.setItem('c9-names',JSON.stringify(v)):localStorage.removeItem('c9-names')}catch(e){}}};
+let names=store.get();$('rem').checked=names.length>0;const list=()=>$('names').replaceChildren(...names.map(n=>{const o=document.createElement('option');o.value=n;return o}));list();
+$('rem').onchange=()=>{if($('rem').checked)saveNames();else{names=[];store.set(null);list()}};
+function saveNames(){if(!$('rem').checked)return;const s=S0();if(s.ex)return;for(const n of [s.name,s.who,s.iname]){const v=n.trim();if(v&&!names.includes(v))names.unshift(v)}names=names.slice(0,40);store.set(names);list()}
+/* preview and copy box */
+const ART='<svg viewBox="0 0 600 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example picture"><rect width="600" height="230" fill="#6B3BFF"/><circle cx="430" cy="92" r="62" fill="#FFD93B"/><path d="M0 165Q150 100 300 165T600 155V230H0Z" fill="#FF5CA8"/><path d="M0 196Q160 156 320 196T600 190V230H0Z" fill="#232323"/></svg>';
+function changed(){const s=S0(),M=model(mode,s),p=nowPlace(),P=PL[p];
+ $('prev').innerHTML=mode=='image'?ART+'<p class="cp">'+esc(M.cred)+'</p>':'<h3>'+(s.ex?(mode=='newsletter'?'Lab Notes, January 2027':'The ops bot that runs our own studio'):'Your headline goes here')+'</h3>'+(mode=='newsletter'?'':'<div class="by">'+(s.ex?'<img src="data:image/webp;base64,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" alt=""><span>Adriana Lacy<small>Principal, Strategy and Systems</small></span>':'<span>'+esc(s.name.trim()||'Your name')+'</span>')+'</div>')+(isWords()?'<p class="plain '+s.len+'">'+esc(plain(M,s))+'</p>':mode=='newsletter'?'<div class="c9-ai-note" style="margin:24px 0">'+mailHTML(M,s)+'</div>':siteHTML(M,s));
+ document.querySelectorAll('#len button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==s.len));
+ pills('p1',WHERE[mode].map(x=>[x,x=='An image caption'?'In the caption':x]),v=>nowPlace()==v,v=>{place[mode]=v;words=false;setWalk(v)});
+ const w=isWords(),code=!w&&mode!='image';
+ $('lab').textContent=code?'Your note, ready for '+p:mode=='image'?'Your image credit':'Your note, as plain text';$('out').textContent=output();$('out').className=code?'':'words';
+ $('help').className='help';$('help').hidden=false;$('help').textContent=code?'It looks like code, but you don’t need to read or change any of it. Copy the whole thing and we’ll show you where it goes.':mode=='image'?'Paste this into the caption under your image.':'Paste this anywhere you can type'+(s.len=='one'?'.':', then make the first line bold.');
+ $('wordsb').hidden=mode=='image'||p=='Somewhere else';$('wordsb').textContent=words?'Give me the version with formatting':'I just want the words';
+ const G=w?PL['Somewhere else']:P;$('nh').textContent=w&&p!='Somewhere else'?P.go:G.go;$('nb').textContent=w&&s.len=='one'?'Click where you want the note and paste it.':G.how;
+ $('next').classList.remove('on');$('copy').className='copy';$('copy').textContent='Copy';sync();stuck()}
+$('wordsb').onclick=()=>{words=!words;changed();setWalk(words?'Somewhere else':nowPlace())};
+function missing(){const s=S0();if(s.ex)return['This one is our example. Choose “Start your own” to make yours.','fresh'];
+ if(mode=='image')return !s.kind?['Say what kind of image it is first.','kind']:!s.iname.trim()?['Add who made it first.','iname']:0;
+ return !s.role?['Choose what the person did first.','role']:!s.name.trim()?['Add who did the work first.','name']:!Object.keys(s.ai).length?['Say what AI did first. If it did nothing, choose “Nothing.”','ai']:!s.chk&&!('none'in s.ai)?['Say who checked it first.','chk']:s.chk=='yes'&&!s.who.trim()?['Add the name of the person who checked it.','who']:0}
+$('copy').onclick=async()=>{const m=missing();if(m){$('help').hidden=false;$('help').className='help bad';$('help').textContent=m[0];const e=$(m[1]),t=e.matches('input,button')?e:e.querySelector('button');t.focus({preventScroll:true});if(!RM||1)t.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});return}
+ const tx=output();let ok=false;try{await navigator.clipboard.writeText(tx);ok=true}catch(e){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+ if(ok){$('copy').textContent='Copied ✓';$('copy').classList.add('done');$('help').hidden=true;$('next').classList.add('on');saveNames();count()}
+ else{const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('help').hidden=false;$('help').className='help bad';$('help').textContent='Your browser blocked the button. The note is selected for you, so press and hold it, or press Ctrl+C (Command+C on a Mac), to copy.'}};
+function count(){if(SETTINGS.count&&typeof window.gtag=='function')window.gtag('event','ai_note_copied',{kind:mode,where:isWords()?'Plain text':nowPlace(),length:mode=='image'?'credit':S0().len})}
+$('cnt').hidden=!SETTINGS.count;
+/* links */
+const mail=(s,b)=>'mailto:'+SETTINGS.email+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+$('m1').href=mail('AI disclosure generator: I publish things','What do you publish, and what do you publish it with?\n\n\nWhat would get you to use this, or stop you?\n\n\nWould you install a WordPress plugin for it?\n\n');
+$('m2').href=mail('AI disclosure generator: I read things','Would a note like this help you understand how something was made?\n\n\nWhat was confusing, or what would you still want to know?\n\n');
+document.querySelectorAll('[data-gh]').forEach(a=>{if(SETTINGS.github){a.href=SETTINGS.github+a.dataset.gh;a.target='_blank';a.rel='noopener'}else{a.href='#';a.onclick=e=>{e.preventDefault();$('ghm').hidden=false}}});
+/* places */
+const N=(t,r)=>'<div class="n"><h5>'+t+'</h5><dl>'+r.map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl></div>';
+const SHOT='<div class="shot"><p>Good morning! Here’s what matters today.</p><ul><li>Status update to every client before the holiday</li><li>QA the newsletter and get approval</li><li>Send the migration checklist</li><li>Write captions for this week’s videos</li></ul></div>';
+const SP=[
+['Under the byline','AI turned dictation into a draft','One sentence is enough here, and people can open the rest. Use it when AI did a lot of the drafting.','channelninestudio.com','<div class="pa"><h4>The ops bot that runs our own studio</h4><p>How a handful of bots in Slack keep our client work proactive, what we got wrong at first, and where we keep people firmly in charge.</p><div class="by"><img src="data:image/webp;base64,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" alt=""><span>Adriana Lacy<small>Principal, Strategy and Systems</small></span></div><div class="n">Adriana Lacy dictated the answers for this article. AI turned the answers into a draft. Adriana Lacy checked it.<br><u>How this article was made</u></div>'+SHOT+'</div>'],
+['After the opening','AI searched meeting minutes','The story gets going first, and the note arrives before anyone has read very far.','Sample local news story','<div class="news"><div class="mh">Marsh Street News<span>News&nbsp;&nbsp; Events</span></div><div class="in"><h4>The 22 bus is coming back to Marsh Street</h4><small>By Elena Ruiz · January 12, 2027</small><p>For two years, Rosa Medina has walked eleven blocks to catch a bus that used to stop outside her door. On Monday, it will stop there again.</p>'+N('How this story was made',[['Reporting','Elena Ruiz'],['How AI was used','Searched three years of meeting minutes for votes on the route'],['Checked by','Elena Ruiz, who read the minutes for each vote']])+'<p>The transit agency voted 6 to 1 to restore the route after riders packed three public meetings this fall. Buses will run every 20 minutes on weekdays.</p></div></div>'],
+['In the margin','AI sorted survey comments','It sits beside the report without interrupting it, on sites that have a side column.','Sample foundation report','<div class="rep"><aside><p><b style="font-weight:500;color:#232323">Renter Survey 2026</b></p><p>Summary</p><p>What renters said</p><p>Methods</p>'+N('How this report was made',[['Research','The housing team'],['How AI was used','Sorted 1,200 written comments by topic'],['Checked by','Two staff members, who read every comment']])+'</aside><main><h4>What renters said</h4><p>We asked 1,200 renters what worried them most about staying in their homes. Nearly half wrote about rent increases.</p><div class="bars">'+[['46%','Rent increases','--uv',205],['31%','Repairs','--pink',138],['14%','Moving costs','--sun',62],['9%','Something else','--green',40]].map(b=>'<div><b>'+b[0]+'</b><i style="--h:'+b[3]+';background:var('+b[2]+')"></i><span>'+b[1]+'</span></div>').join('')+'</div><p>Repairs came second, and most of those comments described asking more than once.</p></main></div>'],
+['At the end','AI suggested edits','There’s room for sources and corrections. Save it for work where AI only helped a little.','Sample essay','<div class="ess"><div><p class="k0">The case for the boring meeting</p><p>None of this is an argument for more meetings. It’s an argument for the dull one on Tuesday morning, where the same six people say what they’re stuck on and somebody writes it down.</p><p>I’ve watched teams cancel that meeting to save an hour, then spend a week finding out what it would have told them.</p>'+N('How this essay was made',[['Written by','Priya Nair'],['How AI was used','Suggested cuts and caught typos'],['Checked by','Tom Weller, editor'],['Based on','Interviews with nine team leads, and notes from 40 meetings'],['See a mistake?','corrections@example.org']])+'</div></div>'],
+['In a newsletter','AI suggested subject lines','Email can’t open and close a note, so everything shows at once and the note stays short.','Sample newsletter in an inbox','<div class="inb"><nav aria-hidden="true"><b>Inbox</b><p>Channel Nine Studio<small>What our ops bot does all day</small></p><p>Calendar<small>Your week ahead</small></p><p>Accounts<small>December receipt is ready</small></p><p>Library<small>Your hold is ready to pick up</small></p></nav><div><div class="sj">What our ops bot does all day<small>Channel Nine Studio, to me · 9:02 AM</small></div><div class="em"><div class="gm">Lab Notes<small>January 2027</small></div><h4>The ops bot that runs our own studio</h4><p>The biggest thing automations have helped us do is become a lot more proactive with client work instead of reactive.</p><span class="rd">Read the full note</span><p class="al">Also in this issue: <u>An MCP for our own studio</u></p>'+N('How this newsletter was made',[['Written by','The studio team'],['How AI was used','Suggested subject lines and caught typos'],['Checked by','The studio team']])+'</div></div></div>'],
+['Under an image','AI made the picture','One line, where people already look for the credit. The words still need a note of their own.','channelninestudio.com','<div class="pa">'+SHOT.replace('margin-top','x')+'<p class="cp">Illustration made with AI by Channel Nine Studio.</p><p>At any given time we have lots of different projects moving and lots of different timelines. Some clients are very responsive and some not as much, and in any given week we’re dealing with people out of office and job transitions.</p></div>']];
+let sp=0;function drawPl(f){$('pl').replaceChildren(...SP.map((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=s[0]+'<small>'+s[1]+'</small>';if(i==sp)b.setAttribute('aria-current','true');b.onclick=()=>{sp=i;drawPl(1)};li.append(b);if(i==sp){const p=document.createElement('p');p.textContent=s[2];li.append(p)}return li}));$('wt').textContent=SP[sp][3];$('pg').innerHTML=SP[sp][4];$('why2').innerHTML='<b>'+SP[sp][1]+'</b>'+SP[sp][2];if(f)$('pl').children[sp].firstChild.focus({preventScroll:true})}
+/* walkthrough */
+let cur='WordPress',step=0,paused=false,run=0,seen=false,ROWS=[],TI='',CRED='';
+function sync(){const k=PL[cur].k,m=k=='mail'?'newsletter':k=='cap'?'image':mode=='image'?'article':mode,use=m==mode&&!missing2()?D[m]:EX[m],M=model(m,use);if(k=='cap')CRED=M.cred;else{ROWS=M.rows;TI=M.title;WS=use}WM=M}
+let WM,WS;const missing2=()=>{const s=S0();return mode=='image'?!s.iname.trim():!s.name.trim()||!Object.keys(s.ai).length};
+const text=()=>{const k=PL[cur].k;return k=='cap'?CRED:k=='mail'?mailHTML(WM,{...WS,len:'full'}):k=='html'?siteHTML(WM,{...WS,len:'full'}):plain(WM,{len:'full'})};
+function setWalk(n){cur=n;step=0;setPaused(false);drawWalk();if(seen||RM)play()}
+function drawWalk(){const p=PL[cur];sync();$('p2').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==cur));
+ $('steps').replaceChildren(...p.steps.map((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='step';const n=document.createElement('b');n.textContent=i+1;b.append(n,s);b.onclick=()=>{step=i;setPaused(false);mark();play()};li.append(b);return li}));
+ $('tip').textContent=p.tip+' These screens are drawn, so yours may look a little different.';mark()}
+function mark(){[...$('steps').querySelectorAll('.step')].forEach((b,i)=>i==step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('nx').textContent=step==3?'Start over':'Next step';stuck()}
+function stuck(){document.querySelectorAll('[data-stuck]').forEach((a,i)=>{const w=i?cur:isWords()?nowPlace()+' (plain text)':nowPlace();a.href=mail('AI disclosure generator: it didn’t work in '+w,'I was adding the note to: '+w+(i?'\nStep: '+PL[cur].steps[step]:'')+'\n\nWhat happened:\n\n\nWhat I expected:\n\n')})}
+for(const n of Object.keys(PL)){const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=n;b.onclick=()=>setWalk(n);$('p2').append(b)}
+$('nx').onclick=()=>{step=(step+1)%4;setPaused(false);mark();play()};
+function setPaused(v){paused=v;$('pp').textContent=v?'Play':'Pause';$('stage').classList.toggle('paused',v)}
+$('pp').onclick=()=>setPaused(!paused);if(RM)$('pp').hidden=true;
+$('show').onclick=()=>{$('how').scrollIntoView({behavior:RM?'auto':'smooth'});setWalk(isWords()?'Somewhere else':nowPlace())};
+/* stage */
+const S=$('stage'),q=s=>S.querySelector(s);
+const NOTE=(m)=>'<div class="nt"><strong>'+esc(TI)+'</strong>'+ROWS.map(r=>'<div><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+'</div>';
+const PLAIN=c=>'<div class="nt plain"><strong class="'+(c||'')+'">'+esc(TI)+'</strong>\n'+ROWS.map(r=>esc(r[0]+': '+r[1])).join('\n')+'</div>';
+const BLOCK=(p,code,btn)=>'<div class="block"><small>'+p.item+'</small>'+(btn?'<span class="in">'+btn+'</span>':'<div class="codebox">'+(code?esc(text().split('\n').slice(0,4).join('\n')):'<span class="caret" style="display:inline-block"></span>')+'</div>')+(code&&p.after?'<span class="in">'+p.after+'</span>':'')+'</div>';
+function scene(slot,o={}){const p=PL[cur];
+ S.innerHTML='<div class="bar"><span>'+(p.open=='plus'?'<span class="plus">+</span>'+(p.btn||''):(p.mail?'Your email':'Edit post'))+'</span><span><span class="sb hide">Save draft</span><span class="sb pri end">'+p.end+'</span></span></div><div class="doc">'+
+ (p.open=='cap'?'<svg class="art" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice"><rect width="600" height="200" fill="#6B3BFF"/><circle cx="430" cy="86" r="56" fill="#FFD93B"/><path d="M0 150Q150 90 300 150T600 140V200H0Z" fill="#FF5CA8"/><path d="M0 176Q160 140 320 176T600 170V200H0Z" fill="#232323"/></svg><div class="cap">'+(slot||'Write a caption')+'</div>'
+ :'<h4>The ops bot that runs our own studio</h4><p>At any given time we have lots of different projects moving and lots of different timelines.</p><div class="slot">'+(slot||'')+'</div><p class="after">The biggest thing automations have helped us do is become a lot more proactive with client work.</p>')+
+ '</div><div class="keys">Paste</div><div class="toast">'+(p.toast||'')+'</div><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.6.9 3.9 7-3 1.6-3.8-7.1L4 20.4z" fill="#232323" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+ const c=q('.cur');c.style.transition='none';c.style.transform='translate('+S.clientWidth*.72+'px,'+S.clientHeight*.8+'px)';c.getBoundingClientRect();c.style.transition=''}
+const CARET='<span class="typed"><span class="t"></span><span class="caret"></span></span>';
+function mk(id){const dead=()=>id!=run;
+ const w=ms=>new Promise((ok,no)=>{let left=ms,last=performance.now();(function f(){if(dead())return no(0);const n=performance.now();if(!paused)left-=n-last;last=n;left<=0?ok():setTimeout(f,Math.min(40,Math.max(8,left)))})()});
+ const to=async(e,dx=.5,dy=.6)=>{e=typeof e=='string'?q(e):e;const a=S.getBoundingClientRect(),b=e.getBoundingClientRect();q('.cur').style.transform='translate('+(b.left-a.left+b.width*dx)+'px,'+(b.top-a.top+b.height*dy)+'px)';await w(780)};
+ const hit=async e=>{const c=q('.cur');c.classList.remove('hit');c.getBoundingClientRect();c.classList.add('hit');if(e){e=typeof e=='string'?q(e):e;e.classList.add('press');await w(260);e.classList.remove('press')}else await w(260)};
+ const type=async s=>{for(const ch of s){q('.t').textContent+=ch;await w(150)}};
+ const paste=async f=>{q('.keys').classList.add('on');await w(600);f();await w(700);q('.keys').classList.remove('on')};
+ return{w,to,hit,type,paste}}
+function finished(p){return p.k=='words'?PLAIN('bold'):p.k=='cap'?esc(CRED):NOTE(p.mail)}
+/* what each step looks like when it's done, for people who turn motion off */
+function still(){const p=PL[cur];if(p.open=='cap'){scene(step>1?esc(CRED):'');if(step==1)q('.cap').classList.add('on')}
+ else if(p.open=='words')scene([CARET,PLAIN(),PLAIN('bold'),PLAIN('bold')][step]);
+ else scene([CARET,BLOCK(p,0,p.inb),BLOCK(p,1),finished(p)][step]);q('.cur').style.display='none'}
+async function once(a){const p=PL[cur],slot=()=>q('.slot');
+ if(step==3){scene(p.k=='words'||p.k=='cap'?finished(p):BLOCK(p,1));await a.w(500);await a.to('.end');await a.hit('.end');
+  if(p.k=='words'||p.k=='cap'){q('.toast').textContent='Looks good';q('.toast').classList.add('on')}else{slot().innerHTML=finished(p);if(p.toast)q('.toast').classList.add('on')}
+  await a.to('.after,.cap',.85,.9);return a.w(1900)}
+ if(p.open=='cap'){
+  if(step==0){scene();await a.w(400);await a.to('.art');await a.hit('.art');q('.art').style.outline='3px solid #6B3BFF';q('.art').style.outlineOffset='3px';return a.w(1500)}
+  if(step==1){scene();await a.w(400);await a.to('.cap',.3);await a.hit();q('.cap').classList.add('on');q('.cap').innerHTML=CARET;return a.w(1700)}
+  scene(CARET);q('.cap').classList.add('on');await a.w(500);await a.paste(()=>{q('.cap').textContent=CRED});return a.w(1500)}
+ if(step==0){scene();await a.w(400);await a.to('.slot',.03);await a.hit();slot().innerHTML=CARET;return a.w(1900)}
+ if(p.open=='words'){
+  if(step==1){scene(CARET);await a.w(500);await a.paste(()=>{slot().innerHTML=PLAIN()});return a.w(1500)}
+  scene(PLAIN());await a.w(400);const t=q('.nt strong');await a.to(t,.02);t.classList.add('sel');await a.to(t,.98);await a.w(200);q('.keys').textContent='Bold';q('.keys').classList.add('on');t.classList.add('bold');await a.w(900);t.classList.remove('sel');return a.w(1300)}
+ if(step==1){
+  if(p.open=='drag'){scene();const c=document.createElement('div');c.className='chip';c.textContent=p.item;const x0=S.clientWidth-130;c.style.left=x0+'px';c.style.top='78px';S.append(c);await a.w(400);await a.to(c);await a.hit();const s=S.getBoundingClientRect(),b=slot().getBoundingClientRect(),y=b.top-s.top-8;c.style.left=(b.left-s.left+20)+'px';c.style.top=y+'px';q('.cur').style.transition='transform .8s cubic-bezier(.4,0,.2,1)';q('.cur').style.transform='translate('+(b.left-s.left+20+c.offsetWidth/2)+'px,'+(y+24)+'px)';await a.w(950);c.remove();slot().innerHTML=BLOCK(p,0);return a.w(1700)}
+  scene(p.open=='slash'?CARET:'');await a.w(500);
+  const menu='<div class="menu"><div class="t">'+p.item+'</div>'+(p.open=='plus'||p.type=='/'?'<div>Image</div><div>Button</div>':'')+'</div>';
+  if(p.open=='slash'){await a.type(p.type);slot().insertAdjacentHTML('beforeend',menu)}
+  else{await a.to('.plus');await a.hit('.plus');S.insertAdjacentHTML('beforeend',menu);q('.menu').style.cssText='left:18px;top:62px'}
+  q('.menu').getBoundingClientRect();q('.menu').classList.add('on');await a.w(550);await a.to('.menu .t');q('.menu .t').classList.add('hot');await a.w(200);await a.hit();q('.menu').remove();slot().innerHTML=BLOCK(p,0,p.inb);return a.w(1700)}
+ scene(BLOCK(p,0,p.inb));await a.w(500);if(p.inb){await a.to('.in');await a.hit('.in');slot().innerHTML=BLOCK(p,0);await a.w(500)}else{await a.to('.codebox',.3);await a.hit()}
+ await a.paste(()=>{slot().innerHTML=BLOCK(p,1);q('.codebox').classList.add('flash')});if(p.after){await a.to('.in');await a.hit('.in')}return a.w(1500)}
+async function play(){const id=++run;if(RM)return still();const a=mk(id);try{for(;;)await once(a)}catch(e){if(e!==0)throw e}}
+
+drawPl();drawWalk();drawForm();
+if(RM)still();else{scene();new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!seen){seen=true;play()}else if(!v&&seen){seen=false;run++}},{threshold:.2}).observe(S)}
+addEventListener('resize',()=>{if(RM)still()});
+})();
+</script>
+</body>
+</html>
