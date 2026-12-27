@@ -12,8 +12,11 @@
 <meta name="description" content="A free AI disclosure generator for articles, newsletters and images. Answer three questions and copy a short note that tells people how AI was used.">
 <meta property="og:title" content="AI disclosure generator">
 <meta property="og:description" content="Show people how AI was used in your work. It's free, and there's no account.">
-<!-- When this goes live, change this to the full address of the image. -->
-<meta property="og:image" content="share.png">
+<!-- Running your own copy? Change this to the full address of your own image. -->
+<meta property="og:image" content="https://channelninestudio.com/wp-content/uploads/2026/12/c9-share-ai-disclosure-generator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI disclosure generator, with a sample note showing who wrote a post, how AI was used and who checked it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -163,6 +166,7 @@ pre{margin:0;padding:14px 16px;max-height:132px;overflow:auto;white-space:pre-wr
 .paused .caret{animation:none}
 
 /* next + faq */
+.exs{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.exs li{background:#fff;border-radius:20px;padding:28px 32px 18px;display:flex;flex-direction:column}.exs h3{font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}.exs p{text-wrap:pretty}.exs button{align-self:flex-start;margin-top:auto;padding-top:14px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:44px 0 40px}.cols>div{border-top:1px solid var(--mist);padding-top:22px}.cols h3{font-size:28px;letter-spacing:-.02em;line-height:1.15;display:flex;gap:12px;align-items:center;margin-bottom:12px}.cols h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--sun);flex:none}.cols div+div h3::before{background:var(--uv)}.cols ul{list-style:none;padding:0;display:grid;gap:10px;color:var(--graph);font-size:19px;line-height:1.45}
 .fb{background:var(--sun)}.upd{font-size:15px;color:var(--slate);margin-top:22px}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:80px}.faq details{border-top:1px solid var(--mist)}.faq details:last-child{border-bottom:1px solid var(--mist)}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.02em;line-height:1.25;padding:22px 0}.faq details p{padding:0 48px 24px 0;font-size:19px;color:var(--graph);text-wrap:pretty}
@@ -176,7 +180,7 @@ body{font-size:17px}.wrap{padding:0 14px}section.band{padding:56px 0}.pad{paddin
 .places{padding:20px 14px 14px;gap:16px;border-radius:26px;margin-top:28px}.places ul{display:flex;flex-wrap:wrap;gap:8px}.places li{border:0!important}.places li p,.places li small{display:none}.places li button,.places [aria-current]{font-size:15px!important;letter-spacing:0;font-weight:500;border:1px solid var(--ink);border-radius:99px;padding:11px 15px!important;min-height:44px}.places [aria-current]{background:var(--ink);color:#fff}#why2{display:block;font-size:17px}#why2 b{display:block;font-weight:500}
 .win{height:600px;border-radius:18px}.pa{padding:22px 18px}.shot{grid-template-columns:1fr;padding:22px 18px}.news .mh{padding:14px 18px;font-size:19px}.news h4{font-size:28px}.news{font-size:17px}.rep{display:flex;flex-direction:column;padding:22px 18px;gap:0}.rep aside>p{display:none}.rep main{order:-1}.rep h4{font-size:30px}.bars{gap:8px}.bars i{height:calc(var(--h)*.55px)}.bars span{display:block;min-height:2.6em}.ess{font-size:18.5px}.inb{grid-template-columns:1fr}.inb nav{display:none}.inb .sj{padding:14px 18px;font-size:18px}.n dl{grid-template-columns:fit-content(36%) 1fr}.seg button{padding:10px 13px}#mode button span{display:none}#mode button::first-letter{text-transform:uppercase}#why2{margin-top:14px}.faq.pad{padding-left:20px;padding-right:20px}
 .walk{padding:14px;gap:18px;border-radius:24px}.stage{height:430px}.doc{padding:22px 18px}.doc h4{font-size:23px}.bar{padding:0 12px}.hide{display:none}.step{font-size:16.5px;padding:12px}.nt div{grid-template-columns:106px 1fr}.keys{right:12px;bottom:12px}.art{height:150px}
-.cols{grid-template-columns:1fr;gap:26px;margin:28px 0}.faq details p{padding-right:0;font-size:17px}}
+.exs{grid-template-columns:1fr;gap:12px;margin-top:28px}.exs li{padding:22px 20px 12px}.cols{grid-template-columns:1fr;gap:26px;margin:28px 0}.faq details p{padding-right:0;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -232,7 +236,9 @@ body{font-size:17px}.wrap{padding:0 14px}section.band{padding:56px 0}.pad{paddin
 <section class="band white"><div class="wrap"><div class="pad"><h2>Why not just say “AI-generated”?</h2></div>
  <div class="two"><div class="a"><strong>AI-generated</strong><p>Two words, and people are left to guess who did the work and whether anybody checked it.</p></div>
  <div class="b"><div class="cr"><h4>How this post was made</h4><dl><dt>Written by</dt><dd>Maya Brooks</dd><dt>How AI was used</dt><dd>Suggested ideas and caught typos</dd><dt>Checked by</dt><dd>Maya Brooks, the author</dd></dl></div><p>The same post with credits, so people can see who did what and who stands behind it.</p></div></div></div></section>
-<section class="band"><div class="wrap"><div class="pad"><h2>Where to put it<i>.</i></h2><p class="lead">Every note is different, because the work behind it is. Pick a spot to see an example.</p></div>
+<section class="band" id="examples"><div class="wrap"><div class="pad"><h2>AI disclosure examples<i>.</i></h2><p class="lead">Copy one of these, change the parts in brackets and make sure every word is true for you. The generator above will write one for your own work.</p></div>
+ <ul class="exs"><li><h3>A blog post, with a little help</h3><p>[Your name] wrote this post. AI suggested ideas and caught typos. [Your name] checked it.</p><button type="button" class="link">Copy</button></li><li><h3>An article AI drafted from your notes</h3><p>[Your name] took the notes for this article and edited the draft. AI turned the notes into a draft. [Your name] checked it.</p><button type="button" class="link">Copy</button></li><li><h3>A news story with AI research</h3><p>[Reporter] reported this story. AI searched the meeting minutes for votes on the project. [Reporter] checked each one against the record.</p><button type="button" class="link">Copy</button></li><li><h3>A report or survey</h3><p>[Team name] did the research for this report. AI sorted the comments by topic. [Name] read every comment to check the results.</p><button type="button" class="link">Copy</button></li><li><h3>A newsletter</h3><p>[Your name] wrote this newsletter. AI suggested the subject line and caught typos. [Your name] checked it.</p><button type="button" class="link">Copy</button></li><li><h3>An illustration</h3><p>Illustration made with AI by [your name].</p><button type="button" class="link">Copy</button></li><li><h3>A picture that looks like a photo</h3><p>Image made with AI by [your name]. This is not a photograph.</p><button type="button" class="link">Copy</button></li><li><h3>Work with no AI at all</h3><p>[Your name] wrote this article. AI wasn’t used.</p><button type="button" class="link">Copy</button></li></ul></div></section>
+<section class="band white"><div class="wrap"><div class="pad"><h2>Where to put it<i>.</i></h2><p class="lead">Every note is different, because the work behind it is. Pick a spot to see an example.</p></div>
  <div class="places"><div><ul id="pl"></ul><p id="why2"></p></div><div class="win"><div class="wbar"><i></i><i></i><i></i><span id="wt"></span></div><div class="pg" id="pg"></div></div></div></div></section>
 <section class="band dark" id="how"><div class="wrap"><div class="pad"><h2>How to add it to your site<i>.</i></h2>
  <p class="lead" style="margin-bottom:28px">Tap a step to watch it. It repeats until you’re ready for the next one.</p></div>
@@ -264,7 +270,7 @@ body{font-size:17px}.wrap{padding:0 14px}section.band{padding:56px 0}.pad{paddin
    github: the address of the GitHub project, without a slash at the end.
    count:  true sends "someone pressed Copy" to the site's own Google Analytics, with the
            platform, kind of note and length. Nothing people type is ever included. */
-const SETTINGS={github:'',email:'info@channelninestudio.com',count:false};
+const SETTINGS={github:'https://github.com/Channel-Nine-Studio/ai-disclosure-generator',email:'info@channelninestudio.com',count:false};
 const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ROLE=[['wrote','Wrote it'],['reported','Reported it'],['dictated','Dictated it'],['else','Something else']];
@@ -369,8 +375,10 @@ $('wordsb').onclick=()=>{words=!words;changed();setWalk(words?'Somewhere else':n
 function missing(){const s=S0();if(s.ex)return['This one is our example. Choose “Start your own” to make yours.','fresh'];
  if(mode=='image')return !s.kind?['Say what kind of image it is first.','kind']:!s.iname.trim()?['Add who made it first.','iname']:0;
  return !s.role?['Choose what the person did first.','role']:!s.name.trim()?['Add who did the work first.','name']:s.role=='else'&&!s.did.trim()?['Say what they did first.','did']:!Object.keys(s.ai).length?['Say what AI did first. If it did nothing, choose “Nothing.”','ai']:!s.chk&&!('none'in s.ai)?['Say who checked it first.','chk']:s.chk=='yes'&&!s.who.trim()?['Add the name of the person who checked it.','who']:0}
+async function toClip(tx){try{await navigator.clipboard.writeText(tx);return true}catch(e){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}}
+document.querySelectorAll('.exs button').forEach(b=>{b.setAttribute('aria-label','Copy: '+b.parentNode.querySelector('h3').textContent);b.onclick=async()=>{b.textContent=await toClip(b.previousElementSibling.textContent)?'Copied ✓':'Select the text to copy it';setTimeout(()=>b.textContent='Copy',2500)}});
 $('copy').onclick=async()=>{const m=missing();if(m){$('help').hidden=false;$('help').className='help bad';$('help').textContent=m[0];const e=$(m[1]),t=e.matches('input,button')?e:e.querySelector('button');t.focus({preventScroll:true});if(!RM||1)t.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});return}
- const tx=output();let ok=false;try{await navigator.clipboard.writeText(tx);ok=true}catch(e){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+ const ok=await toClip(output());
  if(ok){$('copy').textContent='Copied ✓';$('copy').classList.add('done');$('help').hidden=true;$('next').classList.add('on');saveNames();count()}
  else{const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('help').hidden=false;$('help').className='help bad';$('help').textContent='Your browser blocked the button. The note is selected for you, so press and hold it, or press Ctrl+C (Command+C on a Mac), to copy.'}};
 function count(){if(SETTINGS.count&&typeof window.gtag=='function')window.gtag('event','ai_note_copied',{kind:mode,where:isWords()?'Plain text':nowPlace(),length:mode=='image'?'credit':S0().len})}

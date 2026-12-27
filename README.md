@@ -4,6 +4,8 @@
 
 Answer a few questions about how you used AI, then copy a short note onto your website, into your newsletter or under an image. It's free, and there's no account.
 
+**[Use the generator](https://channelninestudio.com/ai-disclosure-generator/)**
+
 ## What the note looks like
 
 > **How this post was made**
@@ -61,7 +63,7 @@ What you type stays in your browser and disappears when you close the page, unle
 >
 > Created by: **Adriana Lacy, Channel Nine Studio**<br>
 > How AI was used: **Claude wrote the code and drafted the words, with her direction and edits**<br>
-> Checked by: **Adriana Lacy, who tested it before release**
+> Checked by: **Adriana Lacy, who approved each change**
 
 ## License
 
