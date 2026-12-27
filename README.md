@@ -20,6 +20,10 @@ Or as a list, for work with several people or sources to credit:
 > How AI was used: **Suggested ideas and caught typos**<br>
 > Checked by: **Maya Brooks, the author**
 
+You can also make one for work you did without AI:
+
+> Maya Brooks wrote this post without using generative AI.
+
 The note only says what you told it, because AI doesn't write any of it.
 
 ## Where it works
