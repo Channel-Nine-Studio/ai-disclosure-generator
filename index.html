@@ -297,7 +297,8 @@ function model(m,s){
  const second=none?'AI wasn’t used.':ai?'AI '+ai+'.':'';
  const third=s.chk=='yes'&&w?(same?n+' checked it.':w+(w.includes(',')?', checked it.':' checked it.')):s.chk=='no'&&!none?'No one has checked the AI’s work yet.':'';
  return{title:'How this '+noun+' was made',rows:r,one:[first,second,third].filter(Boolean).join(' ')}}
-const fg=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.36?'#1a1a1a':'#ffffff'};
+/* dark or white text, whichever is easier to read on the chosen background */
+const fg=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.2?'#1a1a1a':'#ffffff'};
 const val=r=>r[2]?'<a href="'+esc(r[2])+'" style="color:inherit">'+esc(r[1])+'</a>':esc(r[1]);
 const ABOUT='https://channelninestudio.com';
 function siteHTML(M,s){const col=s.bgon?'background-color:'+s.bg+';color:'+fg(s.bg)+';padding:16px 20px':'padding:16px 0';
@@ -320,7 +321,9 @@ const PL={
 const nowPlace=()=>place[mode],isWords=()=>words||nowPlace()=='Somewhere else';
 const output=()=>{const s=D[mode],M=model(mode,s);return mode=='image'?M.cred:isWords()?plain(M,s):mode=='newsletter'?mailHTML(M,s):siteHTML(M,s)};
 /* form */
-function pills(id,arr,on,fn){$(id).replaceChildren(...arr.map(a=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=a[1];b.dataset.v=a[0];b.setAttribute('aria-pressed',!!on(a[0]));b.onclick=()=>{fn(a[0]);press(id,on);changed()};return b}))}
+function pills(id,arr,on,fn){const box=$(id),had=box.contains(document.activeElement)?document.activeElement.dataset.v:null;box.replaceChildren(...arr.map(a=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=a[1];b.dataset.v=a[0];b.setAttribute('aria-pressed',!!on(a[0]));b.onclick=()=>{fn(a[0]);press(id,on);changed()};return b}));
+ /* these buttons get redrawn, so keep keyboard users where they were */
+ if(had!=null)[...box.children].find(b=>b.dataset.v==had)?.focus({preventScroll:true})}
 function press(id,on){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!on(b.dataset.v)))}
 const S0=()=>D[mode];
 const FIELDS=['name','did','who','noun','src','fix','bg','iname','ich'];
@@ -342,7 +345,7 @@ $('fresh').onclick=()=>{D[mode]=blank();drawForm();const f=$(mode=='image'?'inam
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;words=false;drawForm();setWalk(nowPlace())});
 document.querySelectorAll('#len button').forEach(b=>b.onclick=()=>{S0().len=b.dataset.l;changed()});
 /* names, only if asked */
-const store={get(){try{return JSON.parse(localStorage.getItem('c9-names')||'[]')}catch(e){return[]}},set(v){try{v?localStorage.setItem('c9-names',JSON.stringify(v)):localStorage.removeItem('c9-names')}catch(e){}}};
+const store={get(){try{const v=JSON.parse(localStorage.getItem('c9-names')||'[]');return Array.isArray(v)?v.filter(n=>typeof n=='string'):[]}catch(e){return[]}},set(v){try{v?localStorage.setItem('c9-names',JSON.stringify(v)):localStorage.removeItem('c9-names')}catch(e){}}};
 let names=store.get();$('rem').checked=names.length>0;const list=()=>$('names').replaceChildren(...names.map(n=>{const o=document.createElement('option');o.value=n;return o}));list();
 $('rem').onchange=()=>{if($('rem').checked)saveNames();else{names=[];store.set(null);list()}};
 function saveNames(){if(!$('rem').checked)return;const s=S0();if(s.ex)return;for(const n of [s.name,s.who,s.iname]){const v=n.trim();if(v&&!names.includes(v))names.unshift(v)}names=names.slice(0,40);store.set(names);list()}
@@ -354,7 +357,8 @@ function changed(){const s=S0(),M=model(mode,s),p=nowPlace(),P=PL[p];
  pills('p1',WHERE[mode].map(x=>[x,x=='An image caption'?'In the caption':x]),v=>nowPlace()==v,v=>{place[mode]=v;words=false;setWalk(v)});
  const w=isWords(),code=!w&&mode!='image';
  $('lab').textContent=code?'Your note, ready for '+p:mode=='image'?'Your image credit':'Your note, as plain text';$('out').textContent=output();$('out').className=code?'':'words';
- $('help').className='help';$('help').hidden=false;$('help').textContent=code?'It looks like code, but you don’t need to read or change any of it. Copy the whole thing and we’ll show you where it goes.':mode=='image'?'Paste this into the caption under your image.':'Paste this anywhere you can type'+(s.len=='one'?'.':', then make the first line bold.');
+ $('help').className='help';$('help').hidden=false;const tell=code?'It looks like code, but you don’t need to read or change any of it. Copy the whole thing and we’ll show you where it goes.':mode=='image'?'Paste this into the caption under your image.':'Paste this anywhere you can type'+(s.len=='one'?'.':', then make the first line bold.');
+  if($('help').textContent!=tell)$('help').textContent=tell; /* screen readers announce every change, so only change it when it's different */
  $('wordsb').hidden=mode=='image'||p=='Somewhere else';$('wordsb').textContent=words?'Give me the version with formatting':'I just want the words';
  const G=w?PL['Somewhere else']:P;$('nh').textContent=w&&p!='Somewhere else'?P.go:G.go;$('nb').textContent=w&&s.len=='one'?'Click where you want the note and paste it.':G.how;
  $('next').classList.remove('on');$('copy').className='copy';$('copy').textContent='Copy';sync();stuck()}
