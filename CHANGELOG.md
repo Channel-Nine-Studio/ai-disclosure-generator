@@ -1,5 +1,12 @@
 # What changed
 
+## Version 1.2.1 (December 27, 2026)
+
+- In a narrow space, like a side column, each label now sits above its answer so the list is easier to read
+- Long email addresses no longer spill out of the note
+
+We found this while testing a note for the margin of our own article. Notes you already pasted will keep working. To get the new layout, make the note again and paste it over the old one.
+
 ## Version 1.2 (December 27, 2026)
 
 - You can now make a note for work you did without AI
