@@ -6,11 +6,11 @@ Answer a few questions about how you used AI, then copy a short note onto your w
 
 ## What the note looks like
 
-> **How this article was made**
+> **How this post was made**
 >
-> Written from: **Adriana Lacy's dictated answers**<br>
-> How AI was used: **Turned the answers into a draft**<br>
-> Checked by: **Adriana Lacy, the author**
+> Written by: **Maya Brooks**<br>
+> How AI was used: **Suggested ideas and caught typos**<br>
+> Checked by: **Maya Brooks, the author**
 
 The note only says what you told it, because AI doesn't write any of it.
 
@@ -65,4 +65,4 @@ What you type stays in your browser and disappears when you close the page, unle
 
 ## License
 
-The code is free to use, change and share under the [MIT license](LICENSE), including for paid work. The Channel Nine Studio name and logo, and the photo of Adriana Lacy, aren't part of that license.
+The code is free to use, change and share under the [MIT license](LICENSE), including for paid work. The Channel Nine Studio name and logo aren't part of that license.
