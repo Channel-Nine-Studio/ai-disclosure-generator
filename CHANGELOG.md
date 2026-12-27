@@ -1,5 +1,9 @@
 # What changed
 
+## Version 1.2.2 (December 27, 2026)
+
+- “Where to put it” now links to a real article that uses the note
+
 ## Version 1.2.1 (December 27, 2026)
 
 - In a narrow space, like a side column, each label now sits above its answer so the list is easier to read
