@@ -8,6 +8,12 @@ Answer a few questions about how you used AI, then copy a short note onto your w
 
 ## What the note looks like
 
+You can copy it as a sentence, which is the one we'd start with:
+
+> Maya Brooks wrote and checked this post. AI suggested ideas and caught typos.
+
+Or as a list, for work with several people or sources to credit:
+
 > **How this post was made**
 >
 > Written by: **Maya Brooks**<br>
