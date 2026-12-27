@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   AI disclosure generator by Channel Nine Studio (channelninestudio.com)
-  One file, no build step, nothing sent anywhere. Settings are at the top of the script.
+  One file, no build step. What people type is never sent anywhere. The page does load its fonts
+  from Google, and there's an optional copy counter that's off by default. See the settings below.
 -->
 <html lang="en">
 <head>
@@ -273,8 +274,10 @@ const D={article:copyOf(EX.article),newsletter:copyOf(EX.newsletter),image:copyO
 let mode='article',place={article:'WordPress',newsletter:'Mailchimp',image:'An image caption'},words=false;
 const WHERE={article:['WordPress','Ghost','Squarespace','Webflow','Somewhere else'],newsletter:['Mailchimp','beehiiv','Somewhere else'],image:['An image caption']};
 /* the note */
-const low=s=>s.replace(/^([A-Z])(?=[a-z])/,c=>c.toLowerCase()),cap=s=>s.charAt(0).toUpperCase()+s.slice(1),end=s=>/[.!?]$/.test(s)?s:s+'.',and=a=>a.length<2?a.join(''):a.length==2?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function aiText(a){const t=k=>low((a[k]||'').trim().replace(/[.\s]+$/,'')),o=[];
+/* low: for answers that start with an action, like "Cut the length."
+   soft: for answers that start with a thing. Only lowercases everyday words, so names like Maya or Spanish keep their capital. */
+const low=s=>s.replace(/^([A-Z])(?=[a-z])/,c=>c.toLowerCase()),soft=s=>/^(A|An|The|My|Our|His|Her|Their|Your|Its|This|These|Some|Several|All|From|Notes|Interviews|Transcripts|Answers|Comments|Public|Charts?|Images?|Photos?|Illustrations?)\b/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s,cap=s=>s.charAt(0).toUpperCase()+s.slice(1),end=s=>/[.!?]$/.test(s)?s:s+'.',and=a=>a.length<2?a.join(''):a.length==2?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function aiText(a){const t=k=>(k=='edit'?low:soft)((a[k]||'').trim().replace(/[.\s]+$/,'')),o=[];
  if('research'in a)o.push('found and sorted '+(t('research')||'information'));
  if('draft'in a)o.push(t('draft')?'turned '+t('draft')+' into a draft':'wrote a draft');
  if('edit'in a)o.push(t('edit')||'suggested edits');
@@ -289,7 +292,7 @@ function model(m,s){
  if(s.chk=='yes')r.push(['Checked by',w||'Add a name']);else if(s.chk=='no'&&!none)r.push(['Checked by','No one has checked the AI’s work yet']);
  const src=s.src.split('\n').map(x=>x.trim()).filter(Boolean);if(src.length)r.push(['Based on',src.join('; ')]);
  const fix=s.fix.trim();if(fix)r.push(['See a mistake?',fix,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fix)?'mailto:'+fix:/^https?:\/\/\S+$/i.test(fix)?fix:'']);
- const first=s.role=='reported'?n+' reported this '+noun+'.':s.role=='dictated'?n+' dictated the answers for this '+noun+'.':s.role=='else'&&did?n+' '+end(did):n+' wrote this '+noun+'.';
+ const first=s.role=='reported'?n+' reported this '+noun+'.':s.role=='dictated'?n+' dictated the answers for this '+noun+'.':s.role=='else'?(did?n+' '+end(did):n+' worked on this '+noun+'.'):n+' wrote this '+noun+'.';
  const same=w&&w.split(',')[0]==n&&s.chk=='yes';
  const second=none?'AI wasn’t used.':ai?'AI '+ai+'.':'';
  const third=s.chk=='yes'&&w?(same?n+' checked it.':w+(w.includes(',')?', checked it.':' checked it.')):s.chk=='no'&&!none?'No one has checked the AI’s work yet.':'';
@@ -358,7 +361,7 @@ function changed(){const s=S0(),M=model(mode,s),p=nowPlace(),P=PL[p];
 $('wordsb').onclick=()=>{words=!words;changed();setWalk(words?'Somewhere else':nowPlace())};
 function missing(){const s=S0();if(s.ex)return['This one is our example. Choose “Start your own” to make yours.','fresh'];
  if(mode=='image')return !s.kind?['Say what kind of image it is first.','kind']:!s.iname.trim()?['Add who made it first.','iname']:0;
- return !s.role?['Choose what the person did first.','role']:!s.name.trim()?['Add who did the work first.','name']:!Object.keys(s.ai).length?['Say what AI did first. If it did nothing, choose “Nothing.”','ai']:!s.chk&&!('none'in s.ai)?['Say who checked it first.','chk']:s.chk=='yes'&&!s.who.trim()?['Add the name of the person who checked it.','who']:0}
+ return !s.role?['Choose what the person did first.','role']:!s.name.trim()?['Add who did the work first.','name']:s.role=='else'&&!s.did.trim()?['Say what they did first.','did']:!Object.keys(s.ai).length?['Say what AI did first. If it did nothing, choose “Nothing.”','ai']:!s.chk&&!('none'in s.ai)?['Say who checked it first.','chk']:s.chk=='yes'&&!s.who.trim()?['Add the name of the person who checked it.','who']:0}
 $('copy').onclick=async()=>{const m=missing();if(m){$('help').hidden=false;$('help').className='help bad';$('help').textContent=m[0];const e=$(m[1]),t=e.matches('input,button')?e:e.querySelector('button');t.focus({preventScroll:true});if(!RM||1)t.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});return}
  const tx=output();let ok=false;try{await navigator.clipboard.writeText(tx);ok=true}catch(e){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
  if(ok){$('copy').textContent='Copied ✓';$('copy').classList.add('done');$('help').hidden=true;$('next').classList.add('on');saveNames();count()}
