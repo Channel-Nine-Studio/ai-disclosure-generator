@@ -308,12 +308,13 @@ function model(m,s){
  return{title:'How this '+noun+' was made',rows:r,one:[first,second,third].filter(Boolean).join(' ')}}
 /* dark or white text, whichever is easier to read on the chosen background */
 const fg=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.2?'#1a1a1a':'#ffffff'};
-const val=r=>r[2]?'<a href="'+esc(r[2])+'" style="color:inherit">'+esc(r[1])+'</a>':esc(r[1]);
-const ABOUT='https://channelninestudio.com';
+const val=r=>r[2]?'<a href="'+esc(r[2])+'" style="color:inherit;text-decoration:underline">'+esc(r[1])+'</a>':esc(r[1]);
+const ABOUT='https://channelninestudio.com/tools/ai-disclosure-generator/';
+const aboutLink='<a href="'+ABOUT+'" style="color:inherit;text-decoration:none"><span aria-hidden="true" style="font-size:1.15em">ⓘ</span> <span style="text-decoration:underline">About these notes</span></a>';
 function siteHTML(M,s){const col=s.bgon?'background-color:'+s.bg+';color:'+fg(s.bg)+';padding:16px 20px':'padding:16px 0';
- const dl='<dl style="display:grid;grid-template-columns:fit-content(36%) 1fr;gap:4px 20px;margin:'+(s.len=='one'?'8px 0 0':'0')+'">\n'+M.rows.map(r=>'<dt style="margin:0">'+esc(r[0])+'</dt>\n<dd style="margin:0"><strong>'+val(r)+'</strong></dd>').join('\n')+'\n</dl>',ab=s.about?'\n<p style="margin:10px 0 0"><a href="'+ABOUT+'" style="color:inherit">About these notes</a></p>':'';
+ const dl='<dl style="display:grid;grid-template-columns:fit-content(36%) 1fr;gap:4px 20px;margin:'+(s.len=='one'?'8px 0 0':'0')+'">\n'+M.rows.map(r=>'<dt style="margin:0">'+esc(r[0])+'</dt>\n<dd style="margin:0"><strong>'+val(r)+'</strong></dd>').join('\n')+'\n</dl>',ab=s.about?'\n<p style="margin:10px 0 0">'+aboutLink+'</p>':'';
  return '<aside class="c9-ai-note" style="margin:24px 0;'+col+';border-top:1px solid #808080;border-bottom:1px solid #808080">\n'+(s.len=='one'?'<p style="margin:0 0 6px">'+esc(M.one)+'</p>\n<details><summary><strong>'+esc(M.title)+'</strong></summary>\n'+dl+ab+'\n</details>':'<p style="margin:0 0 8px"><strong>'+esc(M.title)+'</strong></p>\n'+dl+ab)+'\n</aside>\n<!-- Made with the AI disclosure generator by Channel Nine Studio -->'}
-function mailHTML(M,s){const c=s.bgon?'background-color:'+s.bg+';color:'+fg(s.bg)+';':'',p=s.bgon?'16px':'0',ab=s.about?'\n<tr><td colspan="2" style="padding:4px '+p+' 14px"><a href="'+ABOUT+'" style="color:inherit">About these notes</a></td></tr>':'';
+function mailHTML(M,s){const c=s.bgon?'background-color:'+s.bg+';color:'+fg(s.bg)+';':'',p=s.bgon?'16px':'0',ab=s.about?'\n<tr><td colspan="2" style="padding:4px '+p+' 14px">'+aboutLink+'</td></tr>':'';
  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="'+c+'border-top:1px solid #808080;border-bottom:1px solid #808080">\n'+(s.len=='one'?'<tr><td style="padding:14px '+p+'">'+esc(M.one)+'</td></tr>':'<tr><td colspan="2" style="padding:14px '+p+' 6px"><strong>'+esc(M.title)+'</strong></td></tr>\n'+M.rows.map((r,i)=>'<tr><td width="130" valign="top" style="padding:0 12px '+(i==M.rows.length-1?14:6)+'px '+p+'">'+esc(r[0])+'</td><td valign="top" style="padding:0 '+p+' 6px 0"><strong>'+val(r)+'</strong></td></tr>').join('\n'))+ab+'\n</table>'}
 const plain=(M,s)=>s.len=='one'?M.one:M.title+'\n'+M.rows.map(r=>r[0]+': '+r[1]).join('\n');
 const PL={
