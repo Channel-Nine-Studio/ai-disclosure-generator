@@ -4,7 +4,7 @@
 
 Answer a few questions about how you used AI, then copy a short note onto your website, into your newsletter or under an image. It's free, and there's no account.
 
-**[Use the generator](https://channelninestudio.com/ai-disclosure-generator/)**
+**[Use the generator](https://channelninestudio.com/tools/ai-disclosure-generator/)**
 
 ## What the note looks like
 
