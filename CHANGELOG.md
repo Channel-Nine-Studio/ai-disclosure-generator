@@ -1,5 +1,9 @@
 # What changed
 
+## Version 1.2.3 (December 27, 2026)
+
+- In emails, there’s now some space between the note and whatever comes after it
+
 ## Version 1.2.2 (December 27, 2026)
 
 - “Where to put it” now links to a real article that uses the note
