@@ -6,6 +6,7 @@
 - The page says there are two versions and helps you choose
 - When one person wrote and checked the work, the sentence says their name once
 - The “About these notes” link shows in both versions
+- The part of the sentence that opens is underlined, so it’s clear you can click it
 - Email and plain text sentences include your sources and where to report a mistake
 - Corrected the number of readers in the study we link to, from 40 to 34
 
